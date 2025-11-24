@@ -1,0 +1,15 @@
+services:
+  form_system_db:
+    image: postgres:17
+    container_name: form_system_db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: form_system_db
+    volumes:
+      - form_system_db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
+volumes:
+  form_system_db_data:
